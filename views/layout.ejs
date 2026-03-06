@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookStore - Tienda de Libros</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="/books">BookStore</a>
+    </div>
+    <div class="nav-links">
+      <a href="/books">Catalogo</a>
+      <a href="/books/search">Buscar</a>
+      <a href="/cart">Carrito (<%= locals.cart ? locals.cart.length : 0 %>)</a>
+      <% if (locals.user) { %>
+        <span class="nav-user">Hola, <%= user.username %></span>
+        <% if (user.role === 'admin') { %>
+          <a href="/admin">Admin</a>
+        <% } %>
+        <a href="/logout">Salir</a>
+      <% } else { %>
+        <a href="/login">Ingresar</a>
+        <a href="/register">Registrarse</a>
+      <% } %>
+    </div>
+  </nav>
+  <main class="container">
+    <%- body %>
+  </main>
+  <footer>
+    <p>&copy; 2026 BookStore - Desarrollo Seguro UAI</p>
+  </footer>
+  <script src="/js/app.js"></script>
+</body>
+</html>

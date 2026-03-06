@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookStore - Ingresar</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><a href="/books">BookStore</a></div>
+    <div class="nav-links">
+      <a href="/books">Catalogo</a>
+      <a href="/login">Ingresar</a>
+      <a href="/register">Registrarse</a>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="auth-form">
+      <h1>Iniciar Sesion</h1>
+      <% if (error) { %>
+        <!-- VULNERABILIDAD: Error detallado mostrado sin escapar -->
+        <div class="error"><%- error %></div>
+      <% } %>
+      <form method="POST" action="/login">
+        <div class="form-group">
+          <label for="username">Usuario:</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Contrasena:</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Ingresar</button>
+      </form>
+      <p>No tienes cuenta? <a href="/register">Registrate aqui</a></p>
+    </div>
+  </main>
+  <footer><p>&copy; 2026 BookStore - Desarrollo Seguro UAI</p></footer>
+</body>
+</html>

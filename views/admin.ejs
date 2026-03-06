@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookStore - Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><a href="/books">BookStore</a></div>
+    <div class="nav-links">
+      <a href="/books">Catalogo</a>
+      <a href="/admin">Admin</a>
+      <a href="/logout">Salir</a>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>Panel de Administracion</h1>
+
+    <!-- Agregar Libro -->
+    <section class="admin-section">
+      <h2>Agregar Libro</h2>
+      <form method="POST" action="/admin/books/add" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Titulo:</label>
+            <input type="text" name="title" required>
+          </div>
+          <div class="form-group">
+            <label>Autor:</label>
+            <input type="text" name="author" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descripcion:</label>
+          <textarea name="description" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Precio:</label>
+            <input type="number" name="price" required>
+          </div>
+          <div class="form-group">
+            <label>Stock:</label>
+            <input type="number" name="stock" value="10">
+          </div>
+          <div class="form-group">
+            <label>Categoria:</label>
+            <input type="text" name="category">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Imagen:</label>
+          <input type="file" name="image">
+        </div>
+        <button type="submit" class="btn btn-primary">Agregar Libro</button>
+      </form>
+    </section>
+
+    <!-- Libros existentes -->
+    <section class="admin-section">
+      <h2>Libros (<%= books.length %>)</h2>
+      <table class="admin-table">
+        <thead>
+          <tr><th>ID</th><th>Titulo</th><th>Autor</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          <% books.forEach(function(book) { %>
+            <tr>
+              <td><%= book.id %></td>
+              <td><%= book.title %></td>
+              <td><%= book.author %></td>
+              <td>$<%= book.price %></td>
+              <td><%= book.stock %></td>
+              <td>
+                <form method="POST" action="/admin/books/delete" style="display:inline">
+                  <input type="hidden" name="bookId" value="<%= book.id %>">
+                  <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Usuarios -->
+    <section class="admin-section">
+      <h2>Usuarios (<%= users.length %>)</h2>
+      <table class="admin-table">
+        <thead>
+          <tr><th>ID</th><th>Usuario</th><th>Email</th><th>Rol</th><th>Password Hash</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function(u) { %>
+            <tr>
+              <td><%= u.id %></td>
+              <td><%= u.username %></td>
+              <td><%= u.email %></td>
+              <td><%= u.role %></td>
+              <!-- VULNERABILIDAD: Hash de password visible en el panel -->
+              <td><code><%= u.password %></code></td>
+              <td>
+                <form method="POST" action="/admin/users/role" style="display:inline">
+                  <input type="hidden" name="userId" value="<%= u.id %>">
+                  <select name="role" onchange="this.form.submit()">
+                    <option value="customer" <%= u.role === 'customer' ? 'selected' : '' %>>Customer</option>
+                    <option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                  </select>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Ordenes -->
+    <section class="admin-section">
+      <h2>Ordenes (<%= orders.length %>)</h2>
+      <table class="admin-table">
+        <thead>
+          <tr><th>ID</th><th>Usuario</th><th>Total</th><th>Tarjeta</th><th>Estado</th><th>Fecha</th></tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(function(order) { %>
+            <tr>
+              <td><%= order.id %></td>
+              <td><%= order.user_id %></td>
+              <td>$<%= order.total %></td>
+              <!-- VULNERABILIDAD: Tarjeta de credito mostrada completa -->
+              <td><%= order.credit_card %></td>
+              <td><%= order.status %></td>
+              <td><%= order.created_at %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Consola SQL -->
+    <section class="admin-section">
+      <h2>Consola SQL</h2>
+      <!-- VULNERABILIDAD: Ejecucion de SQL arbitrario -->
+      <form id="sql-form">
+        <div class="form-group">
+          <textarea id="sql-query" rows="3" placeholder="SELECT * FROM users"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Ejecutar</button>
+      </form>
+      <pre id="sql-results"></pre>
+    </section>
+  </main>
+  <footer><p>&copy; 2026 BookStore - Desarrollo Seguro UAI</p></footer>
+  <script>
+    document.getElementById('sql-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      fetch('/admin/query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sql: document.getElementById('sql-query').value })
+      })
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('sql-results').textContent = JSON.stringify(data, null, 2);
+      });
+    });
+  </script>
+</body>
+</html>

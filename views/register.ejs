@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookStore - Registro</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><a href="/books">BookStore</a></div>
+    <div class="nav-links">
+      <a href="/books">Catalogo</a>
+      <a href="/login">Ingresar</a>
+      <a href="/register">Registrarse</a>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="auth-form">
+      <h1>Crear Cuenta</h1>
+      <% if (error) { %>
+        <div class="error"><%- error %></div>
+      <% } %>
+      <form method="POST" action="/register">
+        <div class="form-group">
+          <label for="username">Usuario:</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="text" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Contrasena:</label>
+          <!-- VULNERABILIDAD: Sin requisitos de password, sin confirmacion -->
+          <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Registrarse</button>
+      </form>
+      <p>Ya tienes cuenta? <a href="/login">Ingresa aqui</a></p>
+    </div>
+  </main>
+  <footer><p>&copy; 2026 BookStore - Desarrollo Seguro UAI</p></footer>
+</body>
+</html>

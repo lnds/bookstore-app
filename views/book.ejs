@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookStore - <%= book.title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><a href="/books">BookStore</a></div>
+    <div class="nav-links">
+      <a href="/books">Catalogo</a>
+      <a href="/books/search">Buscar</a>
+      <a href="/cart">Carrito (<%= locals.cart ? locals.cart.length : 0 %>)</a>
+      <% if (locals.user) { %>
+        <span class="nav-user">Hola, <%= user.username %></span>
+        <a href="/logout">Salir</a>
+      <% } else { %>
+        <a href="/login">Ingresar</a>
+      <% } %>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="book-detail">
+      <div class="book-detail-image">
+        <img src="<%= book.image_url %>" alt="<%= book.title %>" onerror="this.src='/img/default.jpg'">
+      </div>
+      <div class="book-detail-info">
+        <h1><%= book.title %></h1>
+        <p class="author">Por: <%= book.author %></p>
+        <p class="category">Categoria: <%= book.category %></p>
+        <p class="price">$<%= book.price.toLocaleString('es-CL') %></p>
+        <p class="stock">Stock: <%= book.stock %> unidades</p>
+        <p class="description"><%= book.description %></p>
+        <form method="POST" action="/cart/add">
+          <input type="hidden" name="bookId" value="<%= book.id %>">
+          <div class="form-group">
+            <label>Cantidad:</label>
+            <input type="number" name="quantity" value="1" min="1" max="<%= book.stock %>">
+          </div>
+          <button type="submit" class="btn btn-primary">Agregar al Carrito</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="reviews-section">
+      <h2>Resenas (<%= reviews.length %>)</h2>
+
+      <% if (locals.user) { %>
+        <form method="POST" action="/books/<%= book.id %>/review" class="review-form">
+          <div class="form-group">
+            <label>Calificacion:</label>
+            <select name="rating">
+              <option value="5">5 estrellas</option>
+              <option value="4">4 estrellas</option>
+              <option value="3">3 estrellas</option>
+              <option value="2">2 estrellas</option>
+              <option value="1">1 estrella</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Comentario (soporta Markdown):</label>
+            <textarea name="comment" rows="4" placeholder="Escribe tu resena..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Publicar Resena</button>
+        </form>
+      <% } else { %>
+        <p><a href="/login">Inicia sesion</a> para dejar una resena.</p>
+      <% } %>
+
+      <div class="reviews-list">
+        <% reviews.forEach(function(review) { %>
+          <div class="review-card">
+            <div class="review-header">
+              <strong><%= review.username %></strong>
+              <span class="rating"><%= '★'.repeat(review.rating) %><%= '☆'.repeat(5 - review.rating) %></span>
+            </div>
+            <!-- VULNERABILIDAD: Comentario renderizado sin escapar (XSS almacenado) -->
+            <div class="review-body"><%- review.comment %></div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </main>
+  <footer><p>&copy; 2026 BookStore - Desarrollo Seguro UAI</p></footer>
+  <script src="/js/app.js"></script>
+</body>
+</html>

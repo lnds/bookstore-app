@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookStore - Compra Exitosa</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><a href="/books">BookStore</a></div>
+    <div class="nav-links">
+      <a href="/books">Catalogo</a>
+      <a href="/cart">Carrito</a>
+      <a href="/logout">Salir</a>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="success-message">
+      <h1>Compra Exitosa!</h1>
+      <p>Tu orden #<%= orderId %> ha sido procesada.</p>
+      <p>Total: $<%= total.toLocaleString('es-CL') %></p>
+      <a href="/books" class="btn btn-primary">Seguir Comprando</a>
+    </div>
+  </main>
+  <footer><p>&copy; 2026 BookStore - Desarrollo Seguro UAI</p></footer>
+</body>
+</html>

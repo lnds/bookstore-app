@@ -1,0 +1,4 @@
+node_modules/
+bookstore.db
+*.log
+.DS_Store

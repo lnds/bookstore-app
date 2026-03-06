@@ -1,0 +1,76 @@
+<%- include('layout', { body: ` -->
+<% var body = "" %>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookStore - Catalogo</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><a href="/books">BookStore</a></div>
+    <div class="nav-links">
+      <a href="/books">Catalogo</a>
+      <a href="/books/search">Buscar</a>
+      <a href="/cart">Carrito (<%= locals.cart ? locals.cart.length : 0 %>)</a>
+      <% if (locals.user) { %>
+        <span class="nav-user">Hola, <%= user.username %></span>
+        <% if (user.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+        <a href="/logout">Salir</a>
+      <% } else { %>
+        <a href="/login">Ingresar</a>
+        <a href="/register">Registrarse</a>
+      <% } %>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>Catalogo de Libros</h1>
+
+    <div class="filters">
+      <form method="GET" action="/books">
+        <label>Categoria:</label>
+        <select name="category" onchange="this.form.submit()">
+          <option value="">Todas</option>
+          <option value="Clasicos" <%= category === 'Clasicos' ? 'selected' : '' %>>Clasicos</option>
+          <option value="Ficcion" <%= category === 'Ficcion' ? 'selected' : '' %>>Ficcion</option>
+          <option value="Ciencia Ficcion" <%= category === 'Ciencia Ficcion' ? 'selected' : '' %>>Ciencia Ficcion</option>
+          <option value="Infantil" <%= category === 'Infantil' ? 'selected' : '' %>>Infantil</option>
+          <option value="Cuentos" <%= category === 'Cuentos' ? 'selected' : '' %>>Cuentos</option>
+          <option value="Tecnologia" <%= category === 'Tecnologia' ? 'selected' : '' %>>Tecnologia</option>
+        </select>
+        <label>Ordenar por:</label>
+        <select name="sort" onchange="this.form.submit()">
+          <option value="title" <%= sort === 'title' ? 'selected' : '' %>>Titulo</option>
+          <option value="price" <%= sort === 'price' ? 'selected' : '' %>>Precio</option>
+          <option value="author" <%= sort === 'author' ? 'selected' : '' %>>Autor</option>
+        </select>
+      </form>
+    </div>
+
+    <div class="book-grid">
+      <% books.forEach(function(book) { %>
+        <div class="book-card">
+          <div class="book-image">
+            <img src="<%= book.image_url %>" alt="<%= book.title %>" onerror="this.src='/img/default.jpg'">
+          </div>
+          <div class="book-info">
+            <h3><a href="/books/<%= book.id %>"><%= book.title %></a></h3>
+            <p class="author"><%= book.author %></p>
+            <p class="price">$<%= book.price.toLocaleString('es-CL') %></p>
+            <p class="category"><%= book.category %></p>
+            <form method="POST" action="/cart/add">
+              <input type="hidden" name="bookId" value="<%= book.id %>">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="btn btn-primary">Agregar al Carrito</button>
+            </form>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </main>
+  <footer><p>&copy; 2026 BookStore - Desarrollo Seguro UAI</p></footer>
+  <script src="/js/app.js"></script>
+</body>
+</html>
