@@ -24,7 +24,7 @@
   <main class="container">
     <div class="book-detail">
       <div class="book-detail-image">
-        <img src="<%= book.image_url %>" alt="<%= book.title %>" onerror="this.src='/img/default.jpg'">
+        <img src="<%= book.image_url %>" alt="<%= book.title %>" onerror="this.src='/img/placeholder.svg'">
       </div>
       <div class="book-detail-info">
         <h1><%= book.title %></h1>
@@ -83,7 +83,7 @@
       </div>
     </div>
   </main>
-  <footer><p>&copy; 2026 BookStore - Desarrollo Seguro UAI</p></footer>
+  <footer><p>&copy; 2026 BookStore</p></footer>
   <script src="/js/app.js"></script>
 </body>
 </html>

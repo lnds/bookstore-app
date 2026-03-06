@@ -37,7 +37,7 @@
       <% books.forEach(function(book) { %>
         <div class="book-card">
           <div class="book-image">
-            <img src="<%= book.image_url %>" alt="<%= book.title %>" onerror="this.src='/img/default.jpg'">
+            <img src="<%= book.image_url %>" alt="<%= book.title %>" onerror="this.src='/img/placeholder.svg'">
           </div>
           <div class="book-info">
             <h3><a href="/books/<%= book.id %>"><%= book.title %></a></h3>
@@ -53,7 +53,7 @@
       <% }); %>
     </div>
   </main>
-  <footer><p>&copy; 2026 BookStore - Desarrollo Seguro UAI</p></footer>
+  <footer><p>&copy; 2026 BookStore</p></footer>
   <script src="/js/app.js"></script>
 </body>
 </html>

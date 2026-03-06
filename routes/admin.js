@@ -33,7 +33,7 @@ router.get('/', (req, res) => {
 // Agregar libro
 router.post('/books/add', upload.single('image'), (req, res) => {
   const { title, author, description, price, stock, category } = req.body;
-  const image_url = req.file ? `/img/${req.file.originalname}` : '/img/default.jpg';
+  const image_url = req.file ? `/img/${req.file.originalname}` : '/img/placeholder.svg';
 
   db.run(
     `INSERT INTO books (title, author, description, price, stock, image_url, category) VALUES (?, ?, ?, ?, ?, ?, ?)`,

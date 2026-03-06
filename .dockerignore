@@ -1,0 +1,4 @@
+node_modules
+bookstore.db
+.git
+.DS_Store

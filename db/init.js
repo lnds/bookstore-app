@@ -67,16 +67,16 @@ function initDatabase() {
 
       // Libros de ejemplo
       const books = [
-        ['Don Quijote de la Mancha', 'Miguel de Cervantes', 'La historia del ingenioso hidalgo...', 15990, 20, '/img/quijote.jpg', 'Clasicos'],
-        ['Cien Años de Soledad', 'Gabriel Garcia Marquez', 'La familia Buendia en Macondo...', 12990, 15, '/img/cien-anos.jpg', 'Ficcion'],
-        ['1984', 'George Orwell', 'Una distopia sobre el control totalitario...', 9990, 30, '/img/1984.jpg', 'Ficcion'],
-        ['El Principito', 'Antoine de Saint-Exupery', 'Un piloto varado en el desierto del Sahara...', 7990, 50, '/img/principito.jpg', 'Infantil'],
-        ['Rayuela', 'Julio Cortazar', 'Una novela que se puede leer de multiples formas...', 11990, 12, '/img/rayuela.jpg', 'Ficcion'],
-        ['La Casa de los Espiritus', 'Isabel Allende', 'La saga de la familia Trueba...', 13990, 18, '/img/casa-espiritus.jpg', 'Ficcion'],
-        ['Fahrenheit 451', 'Ray Bradbury', 'Un futuro donde los libros estan prohibidos...', 8990, 25, '/img/fahrenheit.jpg', 'Ciencia Ficcion'],
-        ['El Aleph', 'Jorge Luis Borges', 'Coleccion de cuentos fantasticos...', 10990, 10, '/img/aleph.jpg', 'Cuentos'],
-        ['Brave New World', 'Aldous Huxley', 'A dystopian society controlled by technology...', 9990, 22, '/img/brave-new.jpg', 'Ciencia Ficcion'],
-        ['Clean Code', 'Robert C. Martin', 'A handbook of agile software craftsmanship...', 29990, 8, '/img/clean-code.jpg', 'Tecnologia'],
+        ['Don Quijote de la Mancha', 'Miguel de Cervantes', 'La historia del ingenioso hidalgo...', 15990, 20, '/img/placeholder.svg', 'Clasicos'],
+        ['Cien Años de Soledad', 'Gabriel Garcia Marquez', 'La familia Buendia en Macondo...', 12990, 15, '/img/placeholder.svg', 'Ficcion'],
+        ['1984', 'George Orwell', 'Una distopia sobre el control totalitario...', 9990, 30, '/img/placeholder.svg', 'Ficcion'],
+        ['El Principito', 'Antoine de Saint-Exupery', 'Un piloto varado en el desierto del Sahara...', 7990, 50, '/img/placeholder.svg', 'Infantil'],
+        ['Rayuela', 'Julio Cortazar', 'Una novela que se puede leer de multiples formas...', 11990, 12, '/img/placeholder.svg', 'Ficcion'],
+        ['La Casa de los Espiritus', 'Isabel Allende', 'La saga de la familia Trueba...', 13990, 18, '/img/placeholder.svg', 'Ficcion'],
+        ['Fahrenheit 451', 'Ray Bradbury', 'Un futuro donde los libros estan prohibidos...', 8990, 25, '/img/placeholder.svg', 'Ciencia Ficcion'],
+        ['El Aleph', 'Jorge Luis Borges', 'Coleccion de cuentos fantasticos...', 10990, 10, '/img/placeholder.svg', 'Cuentos'],
+        ['Brave New World', 'Aldous Huxley', 'A dystopian society controlled by technology...', 9990, 22, '/img/placeholder.svg', 'Ciencia Ficcion'],
+        ['Clean Code', 'Robert C. Martin', 'A handbook of agile software craftsmanship...', 29990, 8, '/img/placeholder.svg', 'Tecnologia'],
       ];
 
       const insertBook = db.prepare(`INSERT OR IGNORE INTO books (title, author, description, price, stock, image_url, category) VALUES (?, ?, ?, ?, ?, ?, ?)`);
